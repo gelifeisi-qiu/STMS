@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Common/Common.csproj" Id="30156aab-6cbf-428a-bb79-2f439d5bc694" />
+  <Project Path="Communicate/Communicate.csproj" Id="52a7de3e-f1df-4545-87c6-ec2379d08aee" />
+  <Project Path="STMS.BLL/STMS.BLL.csproj" Id="1d12fa2c-b161-4dc3-8d19-da4447358402" />
+  <Project Path="STMS.DAL/STMS.DAL.csproj" Id="587e1a8f-01b6-4ee8-b286-22dc39c52b22" />
+  <Project Path="STMS.DbUtility/STMS.DbUtility.csproj" Id="614e4c6e-7119-48fb-aefd-892e0da27301" />
+  <Project Path="STMS.Models/STMS.Models.csproj" Id="9061c329-db1f-433e-9c6f-2b29c3f66205" />
+  <Project Path="STMS.STMSApp/STMS.STMSApp.csproj" Id="9056e0a2-3044-4c02-be06-1c37b8067d02" />
+</Solution>
