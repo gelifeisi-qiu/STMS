@@ -20,7 +20,7 @@ namespace STMS.Models.DModels
         public int StoreId { get; set; }
         public string StoreName { get; set; }
         public string StoreNo { get; set; } //编号
-        public int RegionCount { get; set; }
+        public int RegionCount { get; set; }//分区数量
         public string Remark { get; set; } //说明
         public int IsDeleted { get; set; } = 0;
     }

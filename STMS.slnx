@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/解决方案项/">
+    <File Path="README.md" />
+  </Folder>
   <Project Path="Common/Common.csproj" Id="30156aab-6cbf-428a-bb79-2f439d5bc694" />
   <Project Path="Communicate/Communicate.csproj" Id="52a7de3e-f1df-4545-87c6-ec2379d08aee" />
   <Project Path="STMS.BLL/STMS.BLL.csproj" Id="1d12fa2c-b161-4dc3-8d19-da4447358402" />

@@ -3,6 +3,7 @@ using STMS.DAL;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -30,13 +31,18 @@ namespace STMS.BLL
         /// <summary>
         /// 根据主键删除数据
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
         public virtual bool Delete(object id)
         {
             return baseDal.DeleteById(id) == 1;
         }
+        /// <summary>
+        /// 条件删除
+        /// </summary>
+        public virtual int Delete(Expression<Func<T, bool>> whereExpression)
+        {
+            return baseDal.Delete(whereExpression);
+        }
+
 
         /// <summary>
         /// 返回所有数据
@@ -50,8 +56,6 @@ namespace STMS.BLL
         /// <summary>
         /// 根据主键获取对象
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
         public virtual T GetById(object id)
         {
             return baseDal.GetById(id);
@@ -60,10 +64,7 @@ namespace STMS.BLL
         /// <summary>
         /// 条件查询对象
         /// </summary>
-        /// <param name="whereExpression"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public virtual List<T> GetList(System.Linq.Expressions.Expression<Func<T, bool>> whereExpression)
+        public virtual List<T> GetList(Expression<Func<T, bool>> whereExpression)
         {
             return baseDal.GetList(whereExpression);
         }
@@ -71,9 +72,6 @@ namespace STMS.BLL
         /// <summary>
         /// 更新数据
         /// </summary>
-        /// <param name="entity"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
         public virtual bool Update(T entity)
         {
             if (entity == null) return false;

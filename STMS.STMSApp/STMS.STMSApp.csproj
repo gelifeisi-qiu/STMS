@@ -35,6 +35,9 @@
   <PropertyGroup>
     <ApplicationIcon>log_64x64.ico</ApplicationIcon>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -72,13 +75,68 @@
     <Compile Include="FMain.Designer.cs">
       <DependentUpon>FMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="product\FProductInStore.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="product\FProductInStore.Designer.cs">
+      <DependentUpon>FProductInStore.cs</DependentUpon>
+    </Compile>
+    <Compile Include="product\FProductManage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="product\FProductManage.Designer.cs">
+      <DependentUpon>FProductManage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="storeTemper\FTempMonitor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="storeTemper\FTempMonitor.Designer.cs">
+      <DependentUpon>FTempMonitor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="store\FStoreEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="store\FStoreEdit.Designer.cs">
+      <DependentUpon>FStoreEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="store\FStoreManage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="store\FStoreManage.Designer.cs">
+      <DependentUpon>FStoreManage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="store\FStoreRegion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="store\FStoreRegion.Designer.cs">
+      <DependentUpon>FStoreRegion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UControls\UMenuButton.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UControls\UMenuButton.Designer.cs">
+      <DependentUpon>UMenuButton.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UControls\UPageButton.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UControls\UPageButton.Designer.cs">
+      <DependentUpon>UPageButton.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UIHelper\UIHelper.cs" />
     <EmbeddedResource Include="FLogin.resx">
       <DependentUpon>FLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FMain.resx">
       <DependentUpon>FMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="product\FProductInStore.resx">
+      <DependentUpon>FProductInStore.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="product\FProductManage.resx">
+      <DependentUpon>FProductManage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
@@ -90,6 +148,25 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="storeTemper\FTempMonitor.resx">
+      <DependentUpon>FTempMonitor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="store\FStoreEdit.resx">
+      <DependentUpon>FStoreEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="store\FStoreManage.resx">
+      <DependentUpon>FStoreManage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="store\FStoreRegion.resx">
+      <DependentUpon>FStoreRegion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UControls\UMenuButton.resx">
+      <DependentUpon>UMenuButton.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UControls\UPageButton.resx">
+      <DependentUpon>UPageButton.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.manifest" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -129,6 +206,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="log_64x64.ico" />
+    <None Include="Resources\min.png" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

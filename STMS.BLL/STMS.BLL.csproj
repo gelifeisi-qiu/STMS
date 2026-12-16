@@ -42,6 +42,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BLL\BaseBll.cs" />
+    <Compile Include="BLL\RegionBLL.cs" />
+    <Compile Include="BLL\StoreBLL.cs" />
     <Compile Include="BLL\UserBLL.cs" />
     <Compile Include="Interfare\IBassBLL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

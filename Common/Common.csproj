@@ -54,7 +54,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Helper\UIHelper.cs" />
     <Compile Include="Old_Helper\AttributeHelper.cs" />
     <Compile Include="Old_Helper\ColumnAttribute.cs" />
     <Compile Include="Old_Helper\CommonUtils.cs" />
