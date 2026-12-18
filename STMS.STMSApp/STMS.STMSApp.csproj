@@ -95,6 +95,12 @@
     <Compile Include="storeTemper\FTempMonitor.Designer.cs">
       <DependentUpon>FTempMonitor.cs</DependentUpon>
     </Compile>
+    <Compile Include="store\FRegionEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="store\FRegionEdit.Designer.cs">
+      <DependentUpon>FRegionEdit.cs</DependentUpon>
+    </Compile>
     <Compile Include="store\FStoreEdit.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -150,6 +156,9 @@
     </Compile>
     <EmbeddedResource Include="storeTemper\FTempMonitor.resx">
       <DependentUpon>FTempMonitor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="store\FRegionEdit.resx">
+      <DependentUpon>FRegionEdit.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="store\FStoreEdit.resx">
       <DependentUpon>FStoreEdit.cs</DependentUpon>

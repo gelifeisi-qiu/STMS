@@ -34,7 +34,7 @@ namespace STMS.BLL
         /// </summary>
         public bool HasRegions(int storeId)
         {
-            RegionBLL regionBLL = new RegionBLL();
+            StoreRegionBLL regionBLL = new StoreRegionBLL();
             return regionBLL.GetList(r => r.StoreId == storeId && r.IsDeleted == 0).Count > 0;
         }
         /// <summary>
@@ -45,5 +45,6 @@ namespace STMS.BLL
             StoreInfo store = GetById(storeId);
             return store != null && store.RegionCount > 0;
         }
+
     }
 }

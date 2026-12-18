@@ -11,8 +11,6 @@ namespace STMS.Models.DModels
     /// <summary>
     /// 仓库实体类
     /// </summary>
-    [Table("StoreInfos")]
-    [PrimaryKey("StoreId", true)]
     [SugarTable("StoreInfos")]
     public class StoreInfo
     {

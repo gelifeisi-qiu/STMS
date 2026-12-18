@@ -130,6 +130,7 @@
             this.txtRemark.Location = new System.Drawing.Point(139, 177);
             this.txtRemark.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtRemark.MinimumSize = new System.Drawing.Size(1, 16);
+            this.txtRemark.Multiline = true;
             this.txtRemark.Name = "txtRemark";
             this.txtRemark.Padding = new System.Windows.Forms.Padding(5);
             this.txtRemark.Radius = 20;

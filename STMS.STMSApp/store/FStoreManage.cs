@@ -1,6 +1,7 @@
 ﻿using Common.Helper;
 using STMS.BLL;
 using STMS.Models.DModels;
+using STMS.STMSApp.Helper;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -39,57 +40,22 @@ namespace STMS.STMSApp.store
 
 
             //复选框列
-            DataGridViewCheckBoxColumn chk = new DataGridViewCheckBoxColumn();
-            chk.Name = "colSelect";
-            chk.HeaderText = "选择";
-            chk.FillWeight = 40;
-            dgvStoreList.Columns.Add(chk);
+            var checkCol = dgvStoreList.AddCheckBoxColumn("colSelect","",30,false);
+            checkCol.HeaderText = "选择";
 
             //数据列
-            AddTextColumn("StoreId", "编号", 35);
-            AddTextColumn("StoreName", "仓库名称", 110);
-            AddTextColumn("StoreNo", "仓库编码", 60);
-            AddTextColumn("RegionCount", "分区数", 35);
-            AddTextColumn("Remark", "描述", 140);
+            dgvStoreList.AddTextColumn("StoreId", "编号", 35);
+            dgvStoreList.AddTextColumn("StoreName", "仓库名称", 110);
+            dgvStoreList.AddTextColumn("StoreNo", "仓库编码", 60);
+            dgvStoreList.AddTextColumn("RegionCount", "分区数", 35);
+            dgvStoreList.AddTextColumn("Remark", "描述", 140);
 
             //操作超链接列
-            AddLinkColumn("colAddRegion", "添加分区", 80);
-            AddLinkColumn("colModify", "修改", 50);
-            AddLinkColumn("colDelete", "删除", 50);
-            AddLinkColumn("colRestore", "恢复", 50);
-            AddLinkColumn("colRemove", "移除", 50);
-
-            foreach (DataGridViewColumn col in dgvStoreList.Columns)
-            {
-                if (col is DataGridViewLinkColumn linkCol)
-                {
-                    linkCol.LinkColor = Color.FromArgb(0, 102, 204);        
-                    linkCol.VisitedLinkColor = Color.FromArgb(0, 102, 204); 
-                    linkCol.ActiveLinkColor = Color.Red;                    
-                }
-            }
-
-        }
-        //添加文本列
-        private void AddTextColumn(string propName, string header, int fillWeight)
-        {
-            DataGridViewTextBoxColumn col = new DataGridViewTextBoxColumn();
-            col.DataPropertyName = propName;
-            col.Name = propName;
-            col.HeaderText = header;
-            col.FillWeight = fillWeight;//设置列宽权重
-            dgvStoreList.Columns.Add(col);
-        }
-        //绑定操作
-        private void AddLinkColumn(string name, string text, int fillWeight)
-        {
-            DataGridViewLinkColumn col = new DataGridViewLinkColumn();
-            col.Name = name;
-            col.HeaderText = text;
-            col.Text = text;
-            col.FillWeight = fillWeight;//设置列宽权重
-            col.UseColumnTextForLinkValue = true;
-            dgvStoreList.Columns.Add(col);
+            dgvStoreList.AddLinkColumn("colAddRegion", "添加分区", 80);
+            dgvStoreList.AddLinkColumn("colModify", "修改", 50);
+            dgvStoreList.AddLinkColumn("colDelete", "删除", 50);
+            dgvStoreList.AddLinkColumn("colRestore", "恢复", 50);
+            dgvStoreList.AddLinkColumn("colRemove", "移除", 50);
         }
         #endregion
 
@@ -167,7 +133,7 @@ namespace STMS.STMSApp.store
         private void btnAdd_Click(object sender, EventArgs e)
         {
             FStoreEdit frm = new FStoreEdit();
-            if (frm.ShowDialog() == DialogResult.OK)
+            if (frm.ShowDialog(this) == DialogResult.OK)
             {
                 LoadStoreData(false);//刷新表格
             }
@@ -187,10 +153,10 @@ namespace STMS.STMSApp.store
             {
                 case "colModify": //修改
                     FStoreEdit frm = new FStoreEdit(store);
-                    if (frm.ShowDialog() == DialogResult.OK)
+                    if (frm.ShowDialog(this) == DialogResult.OK)
                     {
                         chkShowDeleted.Checked = false;
-                        LoadStoreData(false);
+                        //LoadStoreData(false);
                     }
                     break;
                 case "colDelete": //删除
@@ -242,9 +208,10 @@ namespace STMS.STMSApp.store
                         LoadStoreData(true);
                     }
                     break;
-                default:
-                    // 可以继续在这里添加其他操作列的处理，比如：
-                    // case "colAddRegion": ... // 添加分区
+                case "colAddRegion":// 添加分区
+                    FRegionEdit fRegionEdit = new FRegionEdit(store);
+                    if (fRegionEdit.ShowDialog(this) == DialogResult.OK)
+                        LoadStoreData(false);
                     break;
             }
         }
@@ -273,12 +240,27 @@ namespace STMS.STMSApp.store
                 MsgBoxHelper.ShowWarning("请勾选要删除的仓库!");
                 return;
             }
+
+            StoreBLL bll = new StoreBLL();
+            var blocked = stores.Where(s => bll.HasRegions(s.StoreId)).ToList();
+            if (blocked.Count > 0)
+            {
+                string names = string.Join(",",blocked.Select(b => b.StoreName));
+                MsgBoxHelper.ShowWarning($"以下仓库还有分区，不能删除：{names}");
+                return;
+            }
+
             if (MsgBoxHelper.ShowConfirm("确定要删除选中的仓库?"))
             {
-                StoreBLL bll = new StoreBLL();
+                
                 bool allSuccess = true;
                 foreach (StoreInfo store in stores)
                 {
+                    if (bll.HasRegions(store.StoreId))
+                    {
+                        allSuccess = false;//有添加分区不可以删除
+                        continue;
+                    }
                     store.IsDeleted = 1;
                     //只要有数据更新失败就报警
                     if (!bll.Update(store)) allSuccess = false;

@@ -13,9 +13,7 @@ namespace STMS.Models.DModels
     /// <summary>
     /// 仓库分区实体类 (对应表: StoreRegionInfos)
     /// </summary>
-    [Common.Table("StoreRegionInfos")]
-    [PrimaryKey("SRegionId",true)]
-    [SugarTable("UserInfos")]
+    [SugarTable("StoreRegionInfos")]
     public class StoreRegionInfo
     {
         /// <summary>

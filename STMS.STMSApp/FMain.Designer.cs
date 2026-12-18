@@ -37,6 +37,9 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.uiPanel1 = new Sunny.UI.UIPanel();
             this.uiTableLayoutPanel2 = new Sunny.UI.UITableLayoutPanel();
+            this.btnMenuStore = new STMS.STMSApp.UControls.UMenuButton();
+            this.btnMenuProduct = new STMS.STMSApp.UControls.UMenuButton();
+            this.btnMenuTemp = new STMS.STMSApp.UControls.UMenuButton();
             this.uiPanel2 = new Sunny.UI.UIPanel();
             this.lblLoginTime = new Sunny.UI.UILabel();
             this.uiLabel5 = new Sunny.UI.UILabel();
@@ -44,17 +47,14 @@
             this.uiLabel2 = new Sunny.UI.UILabel();
             this.uiPanel3 = new Sunny.UI.UIPanel();
             this.uiTableLayoutPanel1 = new Sunny.UI.UITableLayoutPanel();
-            this.panelContent = new Sunny.UI.UIPanel();
-            this.timerClock = new System.Windows.Forms.Timer(this.components);
             this.btnNavStore = new STMS.STMSApp.UControls.UPageButton();
             this.btnNavRegion = new STMS.STMSApp.UControls.UPageButton();
             this.btnNavProduct = new STMS.STMSApp.UControls.UPageButton();
             this.btnNavInStore = new STMS.STMSApp.UControls.UPageButton();
             this.btnNavTemp = new STMS.STMSApp.UControls.UPageButton();
             this.btnCloseTab = new STMS.STMSApp.UControls.UPageButton();
-            this.btnMenuStore = new STMS.STMSApp.UControls.UMenuButton();
-            this.btnMenuProduct = new STMS.STMSApp.UControls.UMenuButton();
-            this.btnMenuTemp = new STMS.STMSApp.UControls.UMenuButton();
+            this.panelContent = new Sunny.UI.UIPanel();
+            this.timerClock = new System.Windows.Forms.Timer(this.components);
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.uiPanel1.SuspendLayout();
@@ -82,7 +82,7 @@
             this.panelTop.MinimumSize = new System.Drawing.Size(1, 1);
             this.panelTop.Name = "panelTop";
             this.panelTop.Radius = 30;
-            this.panelTop.Size = new System.Drawing.Size(1267, 103);
+            this.panelTop.Size = new System.Drawing.Size(1320, 103);
             this.panelTop.TabIndex = 0;
             this.panelTop.Text = null;
             this.panelTop.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
@@ -97,7 +97,7 @@
             this.btnMin.FillColor = System.Drawing.Color.Transparent;
             this.btnMin.FillColor2 = System.Drawing.Color.Transparent;
             this.btnMin.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btnMin.Location = new System.Drawing.Point(1087, 0);
+            this.btnMin.Location = new System.Drawing.Point(1140, 0);
             this.btnMin.MinimumSize = new System.Drawing.Size(1, 1);
             this.btnMin.Name = "btnMin";
             this.btnMin.RectColor = System.Drawing.Color.Transparent;
@@ -116,7 +116,7 @@
             this.btnClose.FillColor = System.Drawing.Color.Transparent;
             this.btnClose.FillColor2 = System.Drawing.Color.Transparent;
             this.btnClose.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btnClose.Location = new System.Drawing.Point(1177, 0);
+            this.btnClose.Location = new System.Drawing.Point(1230, 0);
             this.btnClose.MinimumSize = new System.Drawing.Size(1, 1);
             this.btnClose.Name = "btnClose";
             this.btnClose.RectColor = System.Drawing.Color.Transparent;
@@ -167,7 +167,7 @@
             this.uiPanel1.Name = "uiPanel1";
             this.uiPanel1.Radius = 30;
             this.uiPanel1.RectColor = System.Drawing.Color.White;
-            this.uiPanel1.Size = new System.Drawing.Size(174, 681);
+            this.uiPanel1.Size = new System.Drawing.Size(174, 702);
             this.uiPanel1.TabIndex = 1;
             this.uiPanel1.Text = null;
             this.uiPanel1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
@@ -195,6 +195,59 @@
             this.uiTableLayoutPanel2.TabIndex = 0;
             this.uiTableLayoutPanel2.TagString = null;
             // 
+            // btnMenuStore
+            // 
+            this.btnMenuStore.BackColor = System.Drawing.Color.Transparent;
+            this.btnMenuStore.ButtnText = "仓库管理";
+            this.btnMenuStore.ButtonImage = global::STMS.STMSApp.Properties.Resources.tool;
+            this.btnMenuStore.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMenuStore.ForeColor = System.Drawing.Color.White;
+            this.btnMenuStore.HoverColor = System.Drawing.Color.Cyan;
+            this.btnMenuStore.IsActive = false;
+            this.btnMenuStore.Location = new System.Drawing.Point(4, 4);
+            this.btnMenuStore.Margin = new System.Windows.Forms.Padding(4);
+            this.btnMenuStore.Name = "btnMenuStore";
+            this.btnMenuStore.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnMenuStore.Size = new System.Drawing.Size(158, 52);
+            this.btnMenuStore.TabIndex = 0;
+            this.btnMenuStore.TxtForeColor = System.Drawing.Color.Black;
+            this.btnMenuStore.Click += new System.EventHandler(this.btnMenuStore_Click);
+            // 
+            // btnMenuProduct
+            // 
+            this.btnMenuProduct.BackColor = System.Drawing.Color.Transparent;
+            this.btnMenuProduct.ButtnText = "产品管理";
+            this.btnMenuProduct.ButtonImage = global::STMS.STMSApp.Properties.Resources.product;
+            this.btnMenuProduct.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMenuProduct.HoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.btnMenuProduct.IsActive = false;
+            this.btnMenuProduct.Location = new System.Drawing.Point(4, 84);
+            this.btnMenuProduct.Margin = new System.Windows.Forms.Padding(4);
+            this.btnMenuProduct.Name = "btnMenuProduct";
+            this.btnMenuProduct.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.btnMenuProduct.Size = new System.Drawing.Size(158, 52);
+            this.btnMenuProduct.TabIndex = 1;
+            this.btnMenuProduct.TxtForeColor = System.Drawing.Color.Black;
+            this.btnMenuProduct.Click += new System.EventHandler(this.btnMenuProduct_Click);
+            // 
+            // btnMenuTemp
+            // 
+            this.btnMenuTemp.BackColor = System.Drawing.Color.Transparent;
+            this.btnMenuTemp.ButtnText = "温控管理";
+            this.btnMenuTemp.ButtonImage = global::STMS.STMSApp.Properties.Resources.set;
+            this.btnMenuTemp.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMenuTemp.ForeColor = System.Drawing.Color.DimGray;
+            this.btnMenuTemp.HoverColor = System.Drawing.Color.Lime;
+            this.btnMenuTemp.IsActive = false;
+            this.btnMenuTemp.Location = new System.Drawing.Point(4, 164);
+            this.btnMenuTemp.Margin = new System.Windows.Forms.Padding(4);
+            this.btnMenuTemp.Name = "btnMenuTemp";
+            this.btnMenuTemp.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.btnMenuTemp.Size = new System.Drawing.Size(158, 57);
+            this.btnMenuTemp.TabIndex = 2;
+            this.btnMenuTemp.TxtForeColor = System.Drawing.Color.Black;
+            this.btnMenuTemp.Click += new System.EventHandler(this.btnMenuTemp_Click);
+            // 
             // uiPanel2
             // 
             this.uiPanel2.BackColor = System.Drawing.Color.Transparent;
@@ -209,14 +262,14 @@
             this.uiPanel2.FillColor2 = System.Drawing.Color.Transparent;
             this.uiPanel2.FillDisableColor = System.Drawing.Color.Transparent;
             this.uiPanel2.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiPanel2.Location = new System.Drawing.Point(174, 739);
+            this.uiPanel2.Location = new System.Drawing.Point(174, 760);
             this.uiPanel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.uiPanel2.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiPanel2.Name = "uiPanel2";
             this.uiPanel2.Radius = 20;
             this.uiPanel2.RectColor = System.Drawing.Color.Turquoise;
             this.uiPanel2.RectDisableColor = System.Drawing.Color.Transparent;
-            this.uiPanel2.Size = new System.Drawing.Size(1093, 45);
+            this.uiPanel2.Size = new System.Drawing.Size(1146, 45);
             this.uiPanel2.TabIndex = 2;
             this.uiPanel2.Text = null;
             this.uiPanel2.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
@@ -279,7 +332,7 @@
             this.uiPanel3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.uiPanel3.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiPanel3.Name = "uiPanel3";
-            this.uiPanel3.Size = new System.Drawing.Size(1072, 51);
+            this.uiPanel3.Size = new System.Drawing.Size(1125, 51);
             this.uiPanel3.TabIndex = 3;
             this.uiPanel3.Text = null;
             this.uiPanel3.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
@@ -305,31 +358,14 @@
             this.uiTableLayoutPanel1.Controls.Add(this.btnNavInStore, 6, 0);
             this.uiTableLayoutPanel1.Controls.Add(this.btnNavTemp, 8, 0);
             this.uiTableLayoutPanel1.Controls.Add(this.btnCloseTab, 10, 0);
-            this.uiTableLayoutPanel1.Location = new System.Drawing.Point(3, -2);
+            this.uiTableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.uiTableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.uiTableLayoutPanel1.Name = "uiTableLayoutPanel1";
             this.uiTableLayoutPanel1.RowCount = 1;
             this.uiTableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.uiTableLayoutPanel1.Size = new System.Drawing.Size(1066, 53);
+            this.uiTableLayoutPanel1.Size = new System.Drawing.Size(1125, 53);
             this.uiTableLayoutPanel1.TabIndex = 0;
             this.uiTableLayoutPanel1.TagString = null;
-            // 
-            // panelContent
-            // 
-            this.panelContent.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.panelContent.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.panelContent.Location = new System.Drawing.Point(182, 174);
-            this.panelContent.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.panelContent.MinimumSize = new System.Drawing.Size(1, 1);
-            this.panelContent.Name = "panelContent";
-            this.panelContent.Size = new System.Drawing.Size(1072, 555);
-            this.panelContent.TabIndex = 4;
-            this.panelContent.Text = null;
-            this.panelContent.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // timerClock
-            // 
-            this.timerClock.Interval = 1000;
-            this.timerClock.Tick += new System.EventHandler(this.timerClock_Tick);
             // 
             // btnNavStore
             // 
@@ -357,7 +393,7 @@
             this.btnNavRegion.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnNavRegion.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnNavRegion.HoverColor = System.Drawing.Color.White;
-            this.btnNavRegion.Location = new System.Drawing.Point(206, 4);
+            this.btnNavRegion.Location = new System.Drawing.Point(217, 4);
             this.btnNavRegion.Margin = new System.Windows.Forms.Padding(4);
             this.btnNavRegion.Name = "btnNavRegion";
             this.btnNavRegion.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
@@ -374,7 +410,7 @@
             this.btnNavProduct.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnNavProduct.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnNavProduct.HoverColor = System.Drawing.Color.White;
-            this.btnNavProduct.Location = new System.Drawing.Point(408, 4);
+            this.btnNavProduct.Location = new System.Drawing.Point(430, 4);
             this.btnNavProduct.Margin = new System.Windows.Forms.Padding(4);
             this.btnNavProduct.Name = "btnNavProduct";
             this.btnNavProduct.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
@@ -391,7 +427,7 @@
             this.btnNavInStore.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnNavInStore.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnNavInStore.HoverColor = System.Drawing.Color.White;
-            this.btnNavInStore.Location = new System.Drawing.Point(610, 4);
+            this.btnNavInStore.Location = new System.Drawing.Point(643, 4);
             this.btnNavInStore.Margin = new System.Windows.Forms.Padding(4);
             this.btnNavInStore.Name = "btnNavInStore";
             this.btnNavInStore.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
@@ -408,7 +444,7 @@
             this.btnNavTemp.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnNavTemp.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnNavTemp.HoverColor = System.Drawing.Color.White;
-            this.btnNavTemp.Location = new System.Drawing.Point(812, 4);
+            this.btnNavTemp.Location = new System.Drawing.Point(856, 4);
             this.btnNavTemp.Margin = new System.Windows.Forms.Padding(4);
             this.btnNavTemp.Name = "btnNavTemp";
             this.btnNavTemp.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
@@ -425,7 +461,7 @@
             this.btnCloseTab.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCloseTab.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnCloseTab.HoverColor = System.Drawing.Color.Red;
-            this.btnCloseTab.Location = new System.Drawing.Point(1014, 4);
+            this.btnCloseTab.Location = new System.Drawing.Point(1069, 4);
             this.btnCloseTab.Margin = new System.Windows.Forms.Padding(4);
             this.btnCloseTab.Name = "btnCloseTab";
             this.btnCloseTab.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
@@ -433,65 +469,31 @@
             this.btnCloseTab.TabIndex = 5;
             this.btnCloseTab.Click += new System.EventHandler(this.btnCloseTab_Click);
             // 
-            // btnMenuStore
+            // panelContent
             // 
-            this.btnMenuStore.BackColor = System.Drawing.Color.Transparent;
-            this.btnMenuStore.ButtnText = "仓库管理";
-            this.btnMenuStore.ButtonImage = global::STMS.STMSApp.Properties.Resources.tool;
-            this.btnMenuStore.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMenuStore.ForeColor = System.Drawing.Color.White;
-            this.btnMenuStore.HoverColor = System.Drawing.Color.Cyan;
-            this.btnMenuStore.IsActive = false;
-            this.btnMenuStore.Location = new System.Drawing.Point(4, 4);
-            this.btnMenuStore.Margin = new System.Windows.Forms.Padding(4);
-            this.btnMenuStore.Name = "btnMenuStore";
-            this.btnMenuStore.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.btnMenuStore.Size = new System.Drawing.Size(158, 52);
-            this.btnMenuStore.TabIndex = 0;
-            this.btnMenuStore.TxtForeColor = System.Drawing.Color.Black;
-            this.btnMenuStore.Click += new System.EventHandler(this.btnMenuStore_Click);
+            this.panelContent.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.panelContent.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelContent.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.panelContent.Location = new System.Drawing.Point(174, 174);
+            this.panelContent.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.panelContent.MinimumSize = new System.Drawing.Size(1, 1);
+            this.panelContent.Name = "panelContent";
+            this.panelContent.Size = new System.Drawing.Size(1146, 586);
+            this.panelContent.TabIndex = 4;
+            this.panelContent.Text = null;
+            this.panelContent.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // btnMenuProduct
+            // timerClock
             // 
-            this.btnMenuProduct.BackColor = System.Drawing.Color.Transparent;
-            this.btnMenuProduct.ButtnText = "产品管理";
-            this.btnMenuProduct.ButtonImage = global::STMS.STMSApp.Properties.Resources.product;
-            this.btnMenuProduct.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMenuProduct.HoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.btnMenuProduct.IsActive = false;
-            this.btnMenuProduct.Location = new System.Drawing.Point(4, 84);
-            this.btnMenuProduct.Margin = new System.Windows.Forms.Padding(4);
-            this.btnMenuProduct.Name = "btnMenuProduct";
-            this.btnMenuProduct.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.btnMenuProduct.Size = new System.Drawing.Size(158, 52);
-            this.btnMenuProduct.TabIndex = 1;
-            this.btnMenuProduct.TxtForeColor = System.Drawing.Color.Black;
-            this.btnMenuProduct.Click += new System.EventHandler(this.btnMenuProduct_Click);
-            // 
-            // btnMenuTemp
-            // 
-            this.btnMenuTemp.BackColor = System.Drawing.Color.Transparent;
-            this.btnMenuTemp.ButtnText = "温控管理";
-            this.btnMenuTemp.ButtonImage = global::STMS.STMSApp.Properties.Resources.set;
-            this.btnMenuTemp.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMenuTemp.ForeColor = System.Drawing.Color.DimGray;
-            this.btnMenuTemp.HoverColor = System.Drawing.Color.Lime;
-            this.btnMenuTemp.IsActive = false;
-            this.btnMenuTemp.Location = new System.Drawing.Point(4, 164);
-            this.btnMenuTemp.Margin = new System.Windows.Forms.Padding(4);
-            this.btnMenuTemp.Name = "btnMenuTemp";
-            this.btnMenuTemp.NormalColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.btnMenuTemp.Size = new System.Drawing.Size(158, 57);
-            this.btnMenuTemp.TabIndex = 2;
-            this.btnMenuTemp.TxtForeColor = System.Drawing.Color.Black;
-            this.btnMenuTemp.Click += new System.EventHandler(this.btnMenuTemp_Click);
+            this.timerClock.Interval = 1000;
+            this.timerClock.Tick += new System.EventHandler(this.timerClock_Tick);
             // 
             // FMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 18F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Menu;
-            this.ClientSize = new System.Drawing.Size(1267, 784);
+            this.ClientSize = new System.Drawing.Size(1320, 805);
             this.Controls.Add(this.panelContent);
             this.Controls.Add(this.uiPanel3);
             this.Controls.Add(this.uiPanel2);

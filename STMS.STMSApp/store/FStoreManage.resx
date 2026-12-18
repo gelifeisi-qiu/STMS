@@ -117,18 +117,4 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="uiPanel2.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAAOsAAACACAYAAADqOZ5MAAAABGdBTUEAALGPC/xhBQAAAapJREFUeF7t
-        07ENAjEABEHXQT+4XOQWvg/y50URIFIq8Epz0iSX75jrOoD9jf8D2JNYIUKsECFWiBArRIy5Xk9gf79Y
-        P8D+xAoRYoUIsUKEWCFCrBAhVogQK0SIFSLEChFihQixQoRYIUKsECFWiBArRIgVIsQKEWKFCLFChFgh
-        QqwQIVaIECtEiBUixAoRYoUIsUKEWCFCrBAhVogQK0SIFSLEChFihQixQoRYIUKsECFWiBArRIgVIsQK
-        EWKFCLFChFghQqwQIVaIECtEiBUixAoRYoUIsUKEWCFCrBAhVogQK0SIFSLEChFihQixQoRYIUKsECFW
-        iBArRIgVIsQKEWKFCLFChFghQqwQIVaIECtEiBUixAoRYoUIsUKEWCFCrBAhVogQK0SIFSLEChFihQix
-        QoRYIUKsECFWiBArRIgVIsQKEWKFCLFChFghQqwQIVaIECtEiBUixAoRYoUIsUKEWCFCrBAhVogQK0SI
-        FSLEChFihQixQoRYIUKsECFWiBArRIgVIsQKEWM+zhPY35jrOoD9iRUixAoRYoWIcV/vG7C/YWaNfQFM
-        1qi3VkZBLQAAAABJRU5ErkJggg==
-</value>
-  </data>
 </root>
