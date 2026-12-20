@@ -19,6 +19,7 @@ namespace STMS.STMSApp.store
         private readonly bool isAdd;//是否为新增
         private StoreInfo store;//修改时的实体对象
 
+        private StoreBLL bll = new StoreBLL();
 
         //无参构造（新增模式）
         public FStoreEdit()
@@ -65,6 +66,13 @@ namespace STMS.STMSApp.store
             string no = txtStoreNo.Text.Trim();
             if (!UIHelper.CheckNotEmpty(name, "仓库名称不能为空!")) return;
             if (!UIHelper.CheckNotEmpty(no, "仓库编号不能为空!")) return;
+            int excludeId = isAdd ? 0 : store.StoreId;
+            if (bll.IsStoreNoExist(no, excludeId))
+            {
+                MsgBoxHelper.ShowWarning($"仓库编码【{no}】已存在，请更换！");
+                return;
+            }
+
 
             if (isAdd)
             {
@@ -103,7 +111,6 @@ namespace STMS.STMSApp.store
                 Remark = txtRemark.Text.Trim(),
                 RegionCount = 0, IsDeleted = 0
             };
-            StoreBLL bll = new StoreBLL();
 
             return bll.Add(store);
         }
@@ -114,7 +121,6 @@ namespace STMS.STMSApp.store
             store.StoreNo = txtStoreNo.Text.Trim();
             store.Remark = txtRemark.Text.Trim();
 
-            StoreBLL bll = new StoreBLL();
             return bll.Update(store);
         }
 

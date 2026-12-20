@@ -75,6 +75,12 @@
     <Compile Include="FMain.Designer.cs">
       <DependentUpon>FMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="product\FProductEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="product\FProductEdit.Designer.cs">
+      <DependentUpon>FProductEdit.cs</DependentUpon>
+    </Compile>
     <Compile Include="product\FProductInStore.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -137,6 +143,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FMain.resx">
       <DependentUpon>FMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="product\FProductEdit.resx">
+      <DependentUpon>FProductEdit.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="product\FProductInStore.resx">
       <DependentUpon>FProductInStore.cs</DependentUpon>

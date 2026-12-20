@@ -185,6 +185,13 @@ namespace STMS.STMSApp.store
             if (string.IsNullOrWhiteSpace(txtRegionNo.Text))
             { MsgBoxHelper.ShowWarning("请输入分区编码"); return false; }
 
+            int excludeId = isAdd ? 0 : region.SRegionId;
+            if (bll.IsRegionNoExist(txtRegionNo.Text.Trim(), excludeId))
+            {
+                MsgBoxHelper.ShowWarning($"分区编码【{txtRegionNo.Text.Trim()}】已存在，请更换！");
+                return false;
+            }
+
             if (cboStore.SelectedValue == null)
             { MsgBoxHelper.ShowWarning("请选择所属仓库"); return false; }
 

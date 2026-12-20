@@ -53,6 +53,8 @@
     <Compile Include="DModels\UserInfo.cs" />
     <Compile Include="Global\GlobalContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="VModels\InStoreRecordVM.cs" />
+    <Compile Include="VModels\ProductStoreVM.cs" />
     <Compile Include="VModels\StoreRegionVM.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -20,6 +20,7 @@ using System.Windows.Forms;
 
 namespace STMS.STMSApp
 {
+    
     public partial class FMain : Form
     {
         #region 关于窗口拖动
@@ -227,5 +228,35 @@ namespace STMS.STMSApp
         }
         #endregion
 
+
+        /// <summary>
+        /// 提供给外面切换页面的方法
+        /// </summary>
+        public void SwitchContentPage(E_PageType type)
+        {
+            switch (type)
+            {
+                case E_PageType.Store:
+                    btnNavStore_Click(this, EventArgs.Empty);
+                    break;
+                case E_PageType.Region:
+                    btnNavRegion_Click(this, EventArgs.Empty);
+                    break;
+                case E_PageType.product:
+                    btnNavProduct_Click(this, EventArgs.Empty);
+                    break;
+                case E_PageType.InStore:
+                    btnNavInStore_Click(this, EventArgs.Empty);
+                    break;
+                case E_PageType.Temp:
+                    btnNavTemp_Click(this, EventArgs.Empty);
+                    break;
+                case E_PageType.Close:
+                    btnCloseTab_Click(this, EventArgs.Empty);
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 }

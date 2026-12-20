@@ -10,5 +10,8 @@ namespace STMS.DAL.DAL
     /// <summary>
     /// 产品数据访问类
     /// </summary>
-    public class ProductDAL : BaseDAL<ProductInfo> { }
+    public class ProductDAL : BaseDAL<ProductInfo>
+    {
+
+    }
 }

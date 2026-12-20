@@ -46,5 +46,14 @@ namespace STMS.BLL
             return store != null && store.RegionCount > 0;
         }
 
+        /// <summary>
+        /// 判断是否有该编码
+        /// </summary>
+        /// <returns></returns>
+        public bool IsStoreNoExist(string storeNo, int excludeId = 0)
+        {
+            if (string.IsNullOrEmpty(storeNo)) return false;
+            return GetList(s => s.StoreNo == storeNo && s.StoreId != excludeId).Count > 0;
+        }
     }
 }

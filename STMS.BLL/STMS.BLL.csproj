@@ -42,6 +42,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BLL\BaseBll.cs" />
+    <Compile Include="BLL\ProductBLL.cs" />
+    <Compile Include="BLL\ProductInStoreRecordBLL.cs" />
+    <Compile Include="BLL\ProductStoreBLL.cs" />
     <Compile Include="BLL\StoreRegionBLL.cs" />
     <Compile Include="BLL\StoreBLL.cs" />
     <Compile Include="BLL\UserBLL.cs" />

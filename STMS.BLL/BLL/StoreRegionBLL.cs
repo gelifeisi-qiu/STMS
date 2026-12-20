@@ -23,6 +23,16 @@ namespace STMS.BLL
             return GetList(r => r.StoreId == storeId && r.IsDeleted == isDeleted);
         }
 
+        //校验编码是否存在
+        public bool IsRegionNoExist(string regionNo, int storeId, int excludeId = 0)
+        {
+            if (string.IsNullOrEmpty(regionNo)) return false;
+            return GetList(r => r.SRegionNo == regionNo &&//同编码
+                                r.StoreId == storeId &&//同一仓库
+                                r.SRegionId != excludeId//排除项
+                                ).Count > 0;
+        }
+
         /// <summary>
         /// 条件查询分区列表（联表查询仓库名称）
         /// </summary>
@@ -80,8 +90,8 @@ namespace STMS.BLL
             if (region == null) return false;
 
             // 业务校验：同仓库下分区名称/编码不能重复（可选）
-            var exist = regionDal.GetList(r => r.StoreId == region.StoreId//同仓库
-                                             && r.IsDeleted == 0//非删除
+            var exist = regionDal.GetList(r => //r.StoreId == region.StoreId//同仓库
+                                             r.IsDeleted == 0//非删除
                                              && (r.SRegionName == region.SRegionName//同名
                                                  || r.SRegionNo == region.SRegionNo));//同编号
 

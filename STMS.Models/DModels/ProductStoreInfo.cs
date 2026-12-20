@@ -11,8 +11,6 @@ namespace STMS.Models.DModels
     /// <summary>
     /// 库存记录信息实体类 (对应表: ProductStoreInfos)
     /// </summary>
-    [Common.Table("ProductStoreInfos")]
-    [PrimaryKey("ProStoreId", false)]
     [SugarTable("ProductStoreInfos")]
     public class ProductStoreInfo
     {

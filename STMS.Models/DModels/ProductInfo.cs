@@ -11,8 +11,6 @@ namespace STMS.Models.DModels
     /// <summary>
     /// 产品信息实体类 (对应表: ProductInfos)
     /// </summary>
-    [Table("ProductInfos")]
-    [PrimaryKey("ProductId", true)]
     [SugarTable("ProductInfos")]
     public class ProductInfo
     {

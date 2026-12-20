@@ -23,7 +23,7 @@ namespace STMS.STMSApp.store
 
         private void FStoreManage_Load(object sender, EventArgs e)
         {
-            dgvStoreList.AutoGenerateColumns = false;//关闭自动生成列
+            
             InitGridColums();//初始化数据表
             LoadStoreData();//加载数据
         }
@@ -33,11 +33,12 @@ namespace STMS.STMSApp.store
         /// </summary>
         private void InitGridColums()
         {
+            dgvStoreList.AutoGenerateColumns = false;//关闭自动生成列
+
             dgvStoreList.Columns.Clear();
 
             //设置数据行字体
             dgvStoreList.DefaultCellStyle.Font = new Font("微软雅黑", 9, FontStyle.Regular);
-
 
             //复选框列
             var checkCol = dgvStoreList.AddCheckBoxColumn("colSelect","",30,false);

@@ -11,8 +11,6 @@ namespace STMS.Models.DModels
     /// <summary>
     /// 产品入库记录实体类 (对应表: ProductInStoreRecordInfos)
     /// </summary>
-    [Table("ProductInStoreRecordInfos")]
-    [PrimaryKey("RecordId",true)]
     [SugarTable("ProductInStoreRecordInfos")]
     public class ProductInStoreRecordInfo
     {

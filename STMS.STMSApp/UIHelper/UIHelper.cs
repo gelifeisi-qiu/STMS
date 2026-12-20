@@ -12,6 +12,37 @@ using System.Windows.Forms;
 namespace STMS.STMSApp.Helper
 {
     /// <summary>
+    /// 页面枚举
+    /// </summary>
+    public enum E_PageType
+    {
+        /// <summary>
+        /// 仓库页面
+        /// </summary>
+        Store,
+        /// <summary>
+        /// 分区页面
+        /// </summary>
+        Region,
+        /// <summary>
+        /// 产品页面
+        /// </summary>
+        product,
+        /// <summary>
+        /// 入库页面
+        /// </summary>
+        InStore,
+        /// <summary>
+        /// 温控页面
+        /// </summary>
+        Temp,
+        /// <summary>
+        /// 关闭页面
+        /// </summary>
+        Close,
+    }
+
+    /// <summary>
     /// UI辅助工具
     /// </summary>
     public static class UIHelper

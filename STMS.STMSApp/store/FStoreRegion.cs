@@ -29,7 +29,6 @@ namespace STMS.STMSApp.store
 
         private void FStoreRegion_Load(object sender, EventArgs e)
         {
-            dgvRegionList.AutoGenerateColumns = false;//关闭自动生成列
             InitGridColums();//初始化数据表
             InitComboBox();//初始化下拉列表
             LoadRegionData();//加载数据
@@ -38,6 +37,7 @@ namespace STMS.STMSApp.store
         //初始化数据表
         private void InitGridColums()
         {
+            dgvRegionList.AutoGenerateColumns = false;//关闭自动生成列
             // 复选框
             var checkCol = dgvRegionList.AddCheckBoxColumn("colSelect", "", 37, false);
             checkCol.HeaderText = "选择";
