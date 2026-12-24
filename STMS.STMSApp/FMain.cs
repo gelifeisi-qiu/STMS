@@ -119,6 +119,7 @@ namespace STMS.STMSApp
             }
 
             timerClock.Stop();//停止定时器
+            ModbusTcpHelper.Instance.Disconnect();//断开TCP连接
 
             //下线 判断当前是否有用户登录
             if (GlobalContext.CurrentLoginUser != null)
@@ -258,5 +259,6 @@ namespace STMS.STMSApp
                     break;
             }
         }
+
     }
 }

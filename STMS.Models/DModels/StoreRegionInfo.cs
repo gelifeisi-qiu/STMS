@@ -66,5 +66,10 @@ namespace STMS.Models.DModels
         /// 软删除标记 (0:未删除, 1:已删除，默认 0)
         /// </summary>
         public int IsDeleted { get; set; } = 0;
+
+        /// <summary>
+        /// 对应 Modbus 从站保持寄存器地址
+        /// </summary>
+        public int? RegAddress { get; set; }
     }
 }

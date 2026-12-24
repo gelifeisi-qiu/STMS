@@ -1,4 +1,5 @@
 ﻿using Common;
+using SqlSugar;
 using STMS.Models.DModels;
 using STMS.Models.VModels;
 using System;
@@ -191,6 +192,33 @@ namespace STMS.DAL.DAL
                 db.RollbackTran();
                 return false;
             }
+        }
+        /// <summary>
+        /// //获取所有温控视图模型
+        /// </summary>
+        public List<TempMonitorVM> GetTempMonitorList(int storeId = 0)
+        {
+            var query = db.Queryable<StoreRegionInfo>()
+                .LeftJoin<StoreInfo>((r, s) => r.StoreId == s.StoreId)
+                .Where((r, s) => r.IsDeleted == 0);
+
+            if (storeId > 0)
+                query = query.Where((r, s) => r.StoreId == storeId);
+
+            return query.Select((r, s) => new TempMonitorVM
+            {
+                SRegionId = r.SRegionId,
+                SRegionName = r.SRegionName,
+                StoreName = s.StoreName,
+                SRTemperature = r.SRTemperature,
+                AllowLowTemperature = r.AllowLowTemperature,
+                AllowHightTemperature = r.AllowHightTemperature,
+                TemperState = r.TemperState,
+                ProductCount = SqlFunc.Subqueryable<ProductStoreInfo>()
+                    .Where(p => p.SRegionId == r.SRegionId && p.IsDeleted == 0)
+                    .Sum(p => p.ProductCount),
+                RegAddress = r.RegAddress,
+            }).ToList();
         }
     }
 }

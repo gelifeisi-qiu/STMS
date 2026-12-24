@@ -106,5 +106,34 @@ namespace STMS.BLL
             if (region == null) return false;
             return regionDal.UpdateRegionTran(region, oldStoreId);
         }
+
+        /// <summary>
+        /// 获取温控界面视图模型
+        /// </summary>
+        public List<TempMonitorVM> GetTempMonitorList(int storeId = 0)
+        {
+            return regionDal.GetTempMonitorList(storeId);
+        }
+
+        /// <summary>
+        /// 更新分区温度和状态（检测/调节后调用）
+        /// </summary>
+        public bool UpdateRegionTemperature(int regionId, decimal temp)
+        {
+            var region = GetById(regionId);
+            if (region == null) return false;
+
+            region.SRTemperature = temp;
+
+            // 重新计算状态
+            if (region.AllowLowTemperature.HasValue && temp < region.AllowLowTemperature.Value)
+                region.TemperState = 0; // 低温
+            else if (region.AllowHightTemperature.HasValue && temp > region.AllowHightTemperature.Value)
+                region.TemperState = 2; // 高温
+            else
+                region.TemperState = 1; // 正常
+
+            return Update(region);
+        }
     }
 }
